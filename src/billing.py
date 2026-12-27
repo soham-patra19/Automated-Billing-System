@@ -1,4 +1,3 @@
-
 import tkinter as tk
 from tkinter import ttk, messagebox
 from datetime import datetime
@@ -64,6 +63,7 @@ class BillingManager:
         ).grid(row=0, column=0, sticky="w", padx=5, pady=5)
 
         self.customer_var = tk.StringVar()
+
         self.customer_combo = ttk.Combobox(
             customer_frame,
             textvariable=self.customer_var,
@@ -94,6 +94,7 @@ class BillingManager:
         ).grid(row=0, column=0, padx=5, pady=7, sticky="w")
 
         self.product_var = tk.StringVar()
+
         self.product_combo = ttk.Combobox(
             product_frame,
             textvariable=self.product_var,
@@ -112,6 +113,7 @@ class BillingManager:
         ).grid(row=0, column=2, padx=5, pady=7)
 
         self.quantity_var = tk.StringVar(value="1")
+
         self.quantity_entry = ttk.Entry(
             product_frame,
             textvariable=self.quantity_var,
@@ -136,7 +138,7 @@ class BillingManager:
             cursor="hand2"
         ).grid(row=0, column=4, padx=10, pady=7)
 
-        # Cart section
+        # Shopping cart section
         cart_frame = tk.LabelFrame(
             self.parent,
             text=" Shopping Cart ",
@@ -179,7 +181,10 @@ class BillingManager:
         }
 
         for column in columns:
-            self.cart_tree.heading(column, text=headings[column])
+            self.cart_tree.heading(
+                column,
+                text=headings[column]
+            )
             self.cart_tree.column(
                 column,
                 width=widths[column],
@@ -205,12 +210,14 @@ class BillingManager:
             cursor="hand2"
         ).pack(anchor="e", padx=5, pady=5)
 
-        # Summary section
+        # Bill summary section
         summary_frame = tk.Frame(
             self.parent,
             bg="#F4F7FB"
         )
-        summary_frame.pack(fill="x", padx=25, pady=(5, 20))
+        summary_frame.pack(
+            fill="x", padx=25, pady=(5, 20)
+        )
 
         self.subtotal_label = tk.Label(
             summary_frame,
@@ -239,9 +246,12 @@ class BillingManager:
             text="Discount (₹):",
             font=("Segoe UI", 10),
             bg="#F4F7FB"
-        ).grid(row=0, column=1, padx=(35, 5), pady=4)
+        ).grid(
+            row=0, column=1, padx=(35, 5), pady=4
+        )
 
         self.discount_var = tk.StringVar(value="0")
+
         self.discount_entry = ttk.Entry(
             summary_frame,
             textvariable=self.discount_var,
@@ -250,8 +260,10 @@ class BillingManager:
         self.discount_entry.grid(
             row=0, column=2, padx=5, pady=4
         )
+
         self.discount_entry.bind(
-            "<KeyRelease>", lambda event: self.update_totals()
+            "<KeyRelease>",
+            lambda event: self.update_totals()
         )
 
         self.grand_total_label = tk.Label(
@@ -284,10 +296,13 @@ class BillingManager:
             padx=25, pady=5
         )
 
+    # Load products and customers from database
     def get_database_data(self):
         connection = get_connection()
+
         try:
             connection.row_factory = __import__("sqlite3").Row
+
             products = connection.execute(
                 """
                 SELECT product_id, product_name, price, stock, gst_rate
@@ -305,12 +320,15 @@ class BillingManager:
             ).fetchall()
 
             return products, customers
+
         finally:
             connection.close()
 
     def load_data(self):
         try:
-            self.products, self.customers = self.get_database_data()
+            self.products, self.customers = (
+                self.get_database_data()
+            )
 
             self.product_lookup = {}
             product_options = []
@@ -321,6 +339,7 @@ class BillingManager:
                     f"Stock: {product['stock']} | "
                     f"₹{product['price']:.2f}"
                 )
+
                 product_options.append(label)
                 self.product_lookup[label] = product
 
@@ -329,6 +348,7 @@ class BillingManager:
             self.customer_lookup = {
                 "Walk-in Customer": None
             }
+
             customer_options = ["Walk-in Customer"]
 
             for customer in self.customers:
@@ -336,6 +356,7 @@ class BillingManager:
                     f"{customer['customer_name']} "
                     f"(ID: {customer['customer_id']})"
                 )
+
                 customer_options.append(label)
                 self.customer_lookup[label] = customer
 
@@ -351,6 +372,7 @@ class BillingManager:
                 f"Could not load billing data:\n{error}"
             )
 
+    # Add product to shopping cart
     def add_to_cart(self):
         selected = self.product_var.get()
 
@@ -363,8 +385,10 @@ class BillingManager:
 
         try:
             quantity = int(self.quantity_var.get())
+
             if quantity <= 0:
                 raise ValueError
+
         except ValueError:
             messagebox.showwarning(
                 "Invalid Quantity",
@@ -399,6 +423,7 @@ class BillingManager:
 
         if existing:
             existing["quantity"] += quantity
+
         else:
             self.cart.append({
                 "product_id": product_id,
@@ -411,6 +436,7 @@ class BillingManager:
         self.quantity_var.set("1")
         self.refresh_cart()
 
+    # Remove selected product
     def remove_selected(self):
         selection = self.cart_tree.selection()
 
@@ -422,11 +448,13 @@ class BillingManager:
             return
 
         index = int(selection[0])
+
         if 0 <= index < len(self.cart):
             self.cart.pop(index)
 
         self.refresh_cart()
 
+    # Calculate subtotal, GST, discount and total
     def calculate_totals(self):
         subtotal = sum(
             item["unit_price"] * item["quantity"]
@@ -441,16 +469,18 @@ class BillingManager:
 
         try:
             discount = float(self.discount_var.get() or 0)
+
             if discount < 0:
                 raise ValueError
+
         except ValueError:
             discount = 0
 
-        # Discount is applied after GST.
         grand_total = subtotal + tax - discount
 
         return subtotal, tax, discount, grand_total
 
+    # Refresh shopping cart display
     def refresh_cart(self):
         for row in self.cart_tree.get_children():
             self.cart_tree.delete(row)
@@ -459,7 +489,11 @@ class BillingManager:
             taxable_value = (
                 item["unit_price"] * item["quantity"]
             )
-            tax = taxable_value * item["gst_rate"] / 100
+
+            tax = (
+                taxable_value * item["gst_rate"] / 100
+            )
+
             total = taxable_value + tax
 
             self.cart_tree.insert(
@@ -478,6 +512,7 @@ class BillingManager:
 
         self.update_totals()
 
+    # Update bill summary
     def update_totals(self):
         subtotal, tax, discount, grand_total = (
             self.calculate_totals()
@@ -486,6 +521,7 @@ class BillingManager:
         self.subtotal_label.config(
             text=f"Subtotal: ₹{subtotal:.2f}"
         )
+
         self.tax_label.config(
             text=f"GST: ₹{tax:.2f}"
         )
@@ -495,12 +531,14 @@ class BillingManager:
                 text="Grand Total: Invalid discount",
                 fg="#D62828"
             )
+
         else:
             self.grand_total_label.config(
                 text=f"Grand Total: ₹{grand_total:.2f}",
                 fg="#087E8B"
             )
 
+    # Save bill to database and generate PDF
     def save_bill(self):
         if not self.cart:
             messagebox.showwarning(
@@ -511,6 +549,7 @@ class BillingManager:
 
         customer_selection = self.customer_var.get()
         customer = self.customer_lookup.get(customer_selection)
+
         customer_id = (
             customer["customer_id"] if customer else None
         )
@@ -530,15 +569,18 @@ class BillingManager:
             "INV-" + datetime.now().strftime("%Y%m%d-%H%M%S")
             + "-" + uuid.uuid4().hex[:6].upper()
         )
-        bill_date = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+        bill_date = datetime.now().strftime(
+            "%Y-%m-%d %H:%M:%S"
+        )
 
         connection = get_connection()
 
         try:
-            # A single transaction keeps bill creation and stock
-            # updates together. Any failure rolls everything back.
+            # Start database transaction
             connection.execute("BEGIN IMMEDIATE")
 
+            # Verify available stock
             for item in self.cart:
                 product = connection.execute(
                     """
@@ -562,11 +604,17 @@ class BillingManager:
                         f"Available: {product[0]}."
                     )
 
+            # Insert bill record
             cursor = connection.execute(
                 """
                 INSERT INTO bills (
-                    invoice_number, customer_id, bill_date,
-                    subtotal, discount, tax_amount, grand_total
+                    invoice_number,
+                    customer_id,
+                    bill_date,
+                    subtotal,
+                    discount,
+                    tax_amount,
+                    grand_total
                 )
                 VALUES (?, ?, ?, ?, ?, ?, ?)
                 """,
@@ -583,21 +631,29 @@ class BillingManager:
 
             bill_id = cursor.lastrowid
 
+            # Insert bill items and reduce stock
             for item in self.cart:
                 taxable_value = (
                     item["unit_price"] * item["quantity"]
                 )
+
                 item_tax = (
                     taxable_value * item["gst_rate"] / 100
                 )
+
                 item_total = taxable_value + item_tax
 
                 connection.execute(
                     """
                     INSERT INTO bill_items (
-                        bill_id, product_id, product_name,
-                        quantity, unit_price, gst_rate,
-                        tax_amount, total
+                        bill_id,
+                        product_id,
+                        product_name,
+                        quantity,
+                        unit_price,
+                        gst_rate,
+                        tax_amount,
+                        total
                     )
                     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                     """,
@@ -619,40 +675,49 @@ class BillingManager:
                     SET stock = stock - ?
                     WHERE product_id = ?
                     """,
-                    (item["quantity"], item["product_id"])
+                    (
+                        item["quantity"],
+                        item["product_id"]
+                    )
                 )
 
+            # Commit database transaction
             connection.commit()
-
-try:
-    pdf_path = generate_invoice(bill_id)
-
-    messagebox.showinfo(
-        "Bill Saved Successfully",
-        f"Your bill has been saved!\n\n"
-        f"Invoice Number: {invoice_number}\n"
-        f"Grand Total: ₹{grand_total:.2f}\n\n"
-        f"PDF Invoice Generated:\n{pdf_path}"
-    )
-
-except Exception as pdf_error:
-    messagebox.showwarning(
-        "Bill Saved - PDF Error",
-        f"The bill was saved successfully.\n"
-        f"However, PDF generation failed:\n{pdf_error}"
-    )
-
-            self.cart.clear()
-            self.discount_var.set("0")
-            self.refresh_cart()
-            self.load_data()
 
         except Exception as error:
             connection.rollback()
+
             messagebox.showerror(
                 "Could Not Save Bill",
                 f"The bill was not saved:\n{error}"
             )
 
+            return
+
         finally:
             connection.close()
+
+        # Generate PDF invoice after successful database save
+        try:
+            pdf_path = generate_invoice(bill_id)
+
+            messagebox.showinfo(
+                "Bill Saved Successfully",
+                f"Your bill has been saved!\n\n"
+                f"Invoice Number: {invoice_number}\n"
+                f"Grand Total: ₹{grand_total:.2f}\n\n"
+                f"PDF Invoice Generated:\n{pdf_path}"
+            )
+
+        except Exception as pdf_error:
+            messagebox.showwarning(
+                "Bill Saved - PDF Error",
+                f"The bill was saved successfully.\n"
+                f"However, PDF generation failed:\n{pdf_error}"
+            )
+
+        # Reset billing screen
+        self.cart.clear()
+        self.discount_var.set("0")
+        self.refresh_cart()
+        self.load_data()
