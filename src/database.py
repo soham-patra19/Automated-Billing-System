@@ -152,4 +152,3 @@ if __name__ == "__main__":
     initialize_database()
 
     print(f"Database location: {DB_PATH}")
-
