@@ -389,8 +389,7 @@ class AutomatedBillingSystem:
             wraplength=650
         ).pack(anchor="w", pady=12)
 
-            def show_products(self):
-        ProductManager(self.main_area)
+            def show_products(self):                ProductManager(self.main_area)
 
     def show_customers(self):
         CustomerManager(self.main_area)
