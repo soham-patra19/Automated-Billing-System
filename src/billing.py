@@ -5,6 +5,7 @@ from datetime import datetime
 import uuid
 
 from database import get_connection
+from invoice import generate_invoice
 
 
 class BillingManager:
@@ -623,12 +624,23 @@ class BillingManager:
 
             connection.commit()
 
-            messagebox.showinfo(
-                "Bill Saved Successfully",
-                f"Your bill has been saved!\n\n"
-                f"Invoice Number: {invoice_number}\n"
-                f"Grand Total: ₹{grand_total:.2f}"
-            )
+try:
+    pdf_path = generate_invoice(bill_id)
+
+    messagebox.showinfo(
+        "Bill Saved Successfully",
+        f"Your bill has been saved!\n\n"
+        f"Invoice Number: {invoice_number}\n"
+        f"Grand Total: ₹{grand_total:.2f}\n\n"
+        f"PDF Invoice Generated:\n{pdf_path}"
+    )
+
+except Exception as pdf_error:
+    messagebox.showwarning(
+        "Bill Saved - PDF Error",
+        f"The bill was saved successfully.\n"
+        f"However, PDF generation failed:\n{pdf_error}"
+    )
 
             self.cart.clear()
             self.discount_var.set("0")
