@@ -13,7 +13,7 @@ from database import initialize_database, fetch_one
 from products import ProductManager
 from customers import CustomerManager
 from billing import BillingManager
-
+from history import HistoryManager
 
 # ---------------- APPLICATION COLORS ---------------- #
 
@@ -406,11 +406,7 @@ class AutomatedBillingSystem:
         )
 
     def show_history(self):
-
-        self.show_placeholder(
-            "Sales History",
-            "View previously generated invoices."
-        )
+    HistoryManager(self.main_area)
 
 
 # ---------------- APPLICATION ENTRY POINT ---------------- #
