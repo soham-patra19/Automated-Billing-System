@@ -401,19 +401,6 @@ class AutomatedBillingSystem:
     def show_history(self):
         HistoryManager(self.main_area)
 
-   def show_customers(self):
-        CustomerManager(self.main_area)
-
-   def show_billing(self):
-        BillingManager(self.main_area)
-
-        self.show_placeholder(
-            "New Bill",
-            "Create and manage customer invoices."
-        )
-
-    def show_history(self):
-    HistoryManager(self.main_area)
 
 
 # ---------------- APPLICATION ENTRY POINT ---------------- #
