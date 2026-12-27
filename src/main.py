@@ -12,6 +12,7 @@ from tkinter import ttk, messagebox
 from database import initialize_database, fetch_one
 from products import ProductManager
 from customers import CustomerManager
+from billing import BillingManager
 
 
 # ---------------- APPLICATION COLORS ---------------- #
@@ -396,7 +397,8 @@ class AutomatedBillingSystem:
 
     CustomerManager(self.main_area)
 
-    def show_billing(self):
+   def show_billing(self):
+    BillingManager(self.main_area)
 
         self.show_placeholder(
             "New Bill",
