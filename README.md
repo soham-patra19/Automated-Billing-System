@@ -1,30 +1,8 @@
 # 🧾 Automated Billing System
 
-<div align="center">
+\<p align="center">   \<b>A Smart, Simple & Efficient Desktop Billing Solution\</b>\<br>   Automate billing operations, manage business records, and generate professional invoices with ease. \</p>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:090979,50:301b70,100:00d4ff&height=220&section=header&text=Automated%20Billing%20System&fontSize=38&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=A%20Smart%2C%20Simple%20%26%20Efficient%20Desktop%20Billing%20Solution&descAlignY=60&descSize=15" width="100%" />
-
-### A Smart, Simple & Efficient Desktop Billing Solution
-
-Automate billing operations, manage business records, and generate professional invoices with ease.
-
-<br>
-
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&duration=2500&pause=800&color=00D4FF&center=true&vCenter=true&width=650&lines=Smart+Billing+Management;Automated+GST+Calculations;Professional+PDF+Invoices;Simple+and+Efficient+Desktop+Application" alt="Animated typing introduction" />
-
-<br>
-
-<img src="https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white" />
-<img src="https://img.shields.io/badge/GUI-Tkinter-orange" />
-<img src="https://img.shields.io/badge/Database-SQLite-blue?logo=sqlite&logoColor=white" />
-<img src="https://img.shields.io/badge/PDF-ReportLab-red" />
-<img src="https://img.shields.io/badge/Project-Desktop%20Application-success" />
-
-<br><br>
-
-[Overview](#-overview) • [Features](#-key-features) • [Technology](#-technology-stack) • [Installation](#️-installation--setup)
-
-</div>
+\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white](https://img.shields.io/badge/Python-3.x-blue?logo=python\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/GUI-Tkinter-orange](https://img.shields.io/badge/GUI-Tkinter-orange)" />   \<img src="[https://img.shields.io/badge/Database-SQLite-blue?logo=sqlite&logoColor=white](https://img.shields.io/badge/Database-SQLite-blue?logo=sqlite\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/PDF-ReportLab-red](https://img.shields.io/badge/PDF-ReportLab-red)" />   \<img src="[https://img.shields.io/badge/Project-Desktop%20Application-success](https://img.shields.io/badge/Project-Desktop%20Application-success)" /> \</p>
 
 ---
 
@@ -42,37 +20,17 @@ It uses **SQLite** for reliable local data storage and **ReportLab** for invoice
 
 ## 🖥️ Application Highlights
 
-<!-- Add your actual application screenshots in the screenshots folder -->
+\<!-- Add your actual application screenshots in the screenshots folder -->
 
-<div align="center">
+\<p align="center">   \<img src="screenshots/dashboard.png" width="85%" alt="Application Dashboard"/>   \<br>   \<i>Application Dashboard\</i> \</p>
 
-<img src="screenshots/dashboard.png" width="85%" alt="Application Dashboard"/>
+\<p align="center">   \<img src="screenshots/billing.png" width="85%" alt="Billing Interface"/>   \<br>   \<i>Billing Interface\</i> \</p>
 
-**Application Dashboard**
-
-<br><br>
-
-<img src="screenshots/billing.png" width="85%" alt="Billing Interface"/>
-
-**Billing Interface**
-
-<br><br>
-
-<img src="screenshots/invoice.png" width="85%" alt="Generated Invoice"/>
-
-**Generated PDF Invoice**
-
-</div>
+\<p align="center">   \<img src="screenshots/invoice.png" width="85%" alt="Generated Invoice"/>   \<br>   \<i>Generated PDF Invoice\</i> \</p>
 
 ---
 
 ## ✨ Key Features
-
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,12,20&height=3&section=header" width="80%" />
-
-</div>
 
 ### 📊 1. Dashboard
 
@@ -127,21 +85,13 @@ It uses **SQLite** for reliable local data storage and **ReportLab** for invoice
 
 ## 🛠️ Technology Stack
 
-<div align="center">
-
-<img src="https://skillicons.dev/icons?i=python,sqlite&theme=dark" alt="Technology icons" />
-
-<br><br>
-
-</div>
-
-| Technology | Application |
-| ---------- | ----------- |
-| Python | Core application development |
-| Tkinter | Desktop graphical interface |
-| SQLite | Local database management |
-| SQL | Database queries and operations |
-| ReportLab | PDF invoice generation |
+| Technology | Application                     |
+| ---------- | ------------------------------- |
+| Python     | Core application development    |
+| Tkinter    | Desktop graphical interface     |
+| SQLite     | Local database management       |
+| SQL        | Database queries and operations |
+| ReportLab  | PDF invoice generation          |
 
 ---
 
@@ -186,11 +136,11 @@ The application uses SQLite to store and manage billing information.
 
 ### Database Tables
 
-| Table | Description |
-| ----- | ----------- |
-| `products` | Stores product names, prices, stock, and GST rates. |
-| `customers` | Stores customer details and contact information. |
-| `bills` | Stores invoice numbers, dates, discounts, taxes, and totals. |
+| Table        | Description                                                          |
+| ------------ | -------------------------------------------------------------------- |
+| `products`   | Stores product names, prices, stock, and GST rates.                  |
+| `customers`  | Stores customer details and contact information.                     |
+| `bills`      | Stores invoice numbers, dates, discounts, taxes, and totals.         |
 | `bill_items` | Stores individual products and quantities associated with each bill. |
 
 ### Billing Calculation
@@ -224,7 +174,7 @@ Follow these steps to run the application on your computer.
 ### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/soham-patra19/Automated-Billing-System.git
+git clone YOUR_GITHUB_REPOSITORY_URL
 ```
 
 ### Step 2: Open the Project Directory
@@ -259,33 +209,48 @@ The desktop application should now launch.
 
 ## 🔄 Application Workflow
 
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:090979,100:00d4ff&height=3&section=header" width="80%" />
-
-</div>
-
-```mermaid
-flowchart TD
-    A([START]) --> B[Open Application]
-    B --> C[Dashboard]
-    C --> D[Products]
-    C --> E[Customers]
-    D --> F[Create New Bill]
-    E --> F
-    F --> G[Select Products]
-    G --> H[Enter Quantities]
-    H --> I[Calculate Subtotal]
-    I --> J[Apply Discount & GST]
-    J --> K[Calculate Total]
-    K --> L[Generate PDF Invoice]
-    L --> M[Save Billing Records]
-    M --> N([END])
-
-    style A fill:#123c69,color:#fff
-    style N fill:#123c69,color:#fff
-    style F fill:#302b63,color:#fff
-    style L fill:#006b8f,color:#fff
+```text
+       START
+         |
+         v
+   Open Application
+         |
+         v
+      Dashboard
+         |
+    +----+----+
+    |         |
+    v         v
+ Products  Customers
+    |         |
+    +----+----+
+         |
+         v
+   Create New Bill
+         |
+         v
+   Select Products
+         |
+         v
+  Enter Quantities
+         |
+         v
+ Calculate Subtotal
+         |
+         v
+ Apply Discount & GST
+         |
+         v
+   Calculate Total
+         |
+         v
+ Generate PDF Invoice
+         |
+         v
+  Save Billing Records
+         |
+         v
+        END
 ```
 
 ---
@@ -331,17 +296,9 @@ Developing this project helped me gain practical experience in:
 
 ## 👨‍💻 Developer
 
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:141e30,100:243b55&height=90&section=header&text=Soham%20Patra&fontSize=30&fontColor=ffffff" width="80%" />
-
 **Soham Patra**
 
 GitHub: [@soham-patra19](https://github.com/soham-patra19)
-
-[![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github)](https://github.com/soham-patra19)
-
-</div>
 
 ---
 
@@ -351,19 +308,6 @@ If you find this project useful or interesting, consider giving it a ⭐ on GitH
 
 Feedback, suggestions, and contributions are always welcome!
 
-<div align="center">
+---
 
-<a href="https://github.com/soham-patra19/Automated-Billing-System">
-<img src="https://img.shields.io/badge/⭐%20Star%20This%20Project-GitHub-blueviolet?style=for-the-badge" />
-</a>
-
-<br><br>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:090979,50:301b70,100:00d4ff&height=150&section=footer&text=Built%20with%20Python&fontSize=25&fontColor=ffffff&animation=fadeIn&fontAlignY=65" width="100%" />
-
-**💻 Built with Python | Designed for Smarter Billing**
-
-*Turning manual billing into a simpler, faster, and more organized experience.*
-
-</div>
-
+\<p align="center">   \<b>💻 Built with Python | Designed for Smarter Billing\</b>   \<br>   \<i>Turning manual billing into a simpler, faster, and more organized experience.\</i> \</p>
