@@ -1,313 +1,172 @@
 # 🧾 Automated Billing System
 
-\<p align="center">   \<b>A Smart, Simple & Efficient Desktop Billing Solution\</b>\<br>   Automate billing operations, manage business records, and generate professional invoices with ease. \</p>
+### Smart Billing. Faster Transactions. Simplified Business Management.
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white](https://img.shields.io/badge/Python-3.x-blue?logo=python\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/GUI-Tkinter-orange](https://img.shields.io/badge/GUI-Tkinter-orange)" />   \<img src="[https://img.shields.io/badge/Database-SQLite-blue?logo=sqlite&logoColor=white](https://img.shields.io/badge/Database-SQLite-blue?logo=sqlite\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/PDF-ReportLab-red](https://img.shields.io/badge/PDF-ReportLab-red)" />   \<img src="[https://img.shields.io/badge/Project-Desktop%20Application-success](https://img.shields.io/badge/Project-Desktop%20Application-success)" /> \</p>
+An attractive and user-friendly **Automated Billing System** built with Python to simplify product management, customer records, invoice generation, and sales tracking.
 
----
-
-## 📌 Overview
-
-**Automated Billing System** is a Python-based desktop application developed to simplify and automate everyday billing operations.
-
-Designed with a user-friendly graphical interface using **Tkinter**, the application provides an organized way to manage products, maintain customer information, generate bills, calculate GST, and create professional PDF invoices.
-
-It uses **SQLite** for reliable local data storage and **ReportLab** for invoice generation, bringing essential billing operations together in one application.
-
-> 💡 **The goal:** Make billing faster, reduce manual calculation errors, and organize business transactions efficiently.
+The application helps businesses manage their billing operations efficiently through a graphical interface, automated calculations, database storage, and professional PDF invoices.
 
 ---
 
-## 🖥️ Application Highlights
+## 📌 About the Project
 
-\<!-- Add your actual application screenshots in the screenshots folder -->
+The **Automated Billing System** is a Python-based desktop application designed to reduce manual billing work and make invoice management easier.
 
-\<p align="center">   \<img src="screenshots/dashboard.png" width="85%" alt="Application Dashboard"/>   \<br>   \<i>Application Dashboard\</i> \</p>
+It provides a centralized platform for managing products and customers, generating bills with GST calculations, creating PDF invoices, and maintaining sales records.
 
-\<p align="center">   \<img src="screenshots/billing.png" width="85%" alt="Billing Interface"/>   \<br>   \<i>Billing Interface\</i> \</p>
-
-\<p align="center">   \<img src="screenshots/invoice.png" width="85%" alt="Generated Invoice"/>   \<br>   \<i>Generated PDF Invoice\</i> \</p>
+The system uses SQLite for database management and Tkinter for an interactive desktop interface.
 
 ---
 
 ## ✨ Key Features
 
-### 📊 1. Dashboard
-
-- Centralized application interface.
-- Convenient navigation between billing modules.
-- Organized access to essential operations.
-
-### 📦 2. Product Management
-
-- Maintain product information.
-- Store product names and prices.
-- Manage available stock quantities.
-- Configure product-wise GST rates.
-
-### 👥 3. Customer Management
-
-- Maintain customer records.
-- Store customer names and contact details.
-- Manage email addresses and billing addresses.
-- Retrieve customer information for billing.
-
-### 🧮 4. Automated Billing
-
-- Generate bills using selected products.
-- Enter product quantities.
-- Calculate item totals automatically.
-- Apply discounts.
-- Calculate the final payable amount.
-
-### 💰 5. GST Calculation
-
-- Support GST-based billing.
-- Calculate applicable tax amounts.
-- Separate CGST and SGST components where applicable.
-- Include tax calculations in the final invoice.
-
-### 📄 6. PDF Invoice Generation
-
-- Generate professional PDF invoices.
-- Include customer and product information.
-- Display item quantities, prices, and GST details.
-- Show subtotal, discount, tax, and grand total.
-
-### 📚 7. Billing Records
-
-- Store billing transaction details.
-- Maintain invoice information.
-- Preserve individual bill items.
-- Support access to previous billing records.
+- 🛍️ **Product Management** – Add, manage, and maintain product information.
+- 👥 **Customer Management** – Store and manage customer details.
+- 🧮 **Automatic Bill Calculation** – Calculate item totals and final bill amounts automatically.
+- 💰 **GST Calculation** – Include GST in billing calculations.
+- 📄 **PDF Invoice Generation** – Generate professional invoices using ReportLab.
+- 📚 **Sales History** – Maintain records of previous transactions.
+- 🔍 **Invoice Search** – Find previous invoices conveniently.
+- 🖥️ **User-Friendly Interface** – Simple desktop interface built using Tkinter.
+- 🗄️ **Database Integration** – Store application data using SQLite.
 
 ---
 
 ## 🛠️ Technology Stack
 
-| Technology | Application                     |
-| ---------- | ------------------------------- |
-| Python     | Core application development    |
-| Tkinter    | Desktop graphical interface     |
-| SQLite     | Local database management       |
-| SQL        | Database queries and operations |
-| ReportLab  | PDF invoice generation          |
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Tkinter | Graphical User Interface |
+| SQLite | Database management |
+| ReportLab | PDF invoice generation |
+| SQL | Database operations |
 
 ---
 
-## 🏗️ Project Architecture
+## 📂 Project Structure
 
 ```text
 Automated-Billing-System/
 │
-├── assets/
-│   └── logo.png
-│
-├── database/
-│   └── billing.db
-│
-├── invoices/
-│
-├── screenshots/
-│   ├── dashboard.png
-│   ├── billing.png
-│   └── invoice.png
-│
 ├── src/
 │   ├── main.py
 │   ├── database.py
-│   ├── dashboard.py
 │   ├── products.py
 │   ├── customers.py
 │   ├── billing.py
-│   └── invoice.py
+│   ├── invoice.py
+│   └── history.py
 │
-├── requirements.txt
-├── .gitignore
-├── LICENSE
-└── README.md
+├── README.md
+└── requirements.txt
 ```
-
----
-
-## 🗄️ Database Design
-
-The application uses SQLite to store and manage billing information.
-
-### Database Tables
-
-| Table        | Description                                                          |
-| ------------ | -------------------------------------------------------------------- |
-| `products`   | Stores product names, prices, stock, and GST rates.                  |
-| `customers`  | Stores customer details and contact information.                     |
-| `bills`      | Stores invoice numbers, dates, discounts, taxes, and totals.         |
-| `bill_items` | Stores individual products and quantities associated with each bill. |
-
-### Billing Calculation
-
-The system uses the following general calculation:
-
-**Item Total**
-
-`Quantity × Unit Price`
-
-**Subtotal**
-
-`Sum of all item totals`
-
-**Taxable Amount**
-
-`Subtotal − Discount`
-
-**Grand Total**
-
-`Taxable Amount + GST`
-
-CGST and SGST are calculated according to the applicable GST rate and billing configuration.
 
 ---
 
 ## ⚙️ Installation & Setup
 
-Follow these steps to run the application on your computer.
+Follow these steps to run the project locally.
 
-### Step 1: Clone the Repository
+### 1. Clone the Repository
 
 ```bash
 git clone YOUR_GITHUB_REPOSITORY_URL
 ```
 
-### Step 2: Open the Project Directory
+### 2. Navigate to the Project Folder
 
 ```bash
 cd Automated-Billing-System
 ```
 
-### Step 3: Install Required Dependencies
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-If ReportLab is not included in your requirements file:
+If you do not have a requirements file yet, install ReportLab separately:
 
 ```bash
 pip install reportlab
 ```
 
-**Note:** Tkinter and SQLite are included with many Python installations. Linux users may need to install Tkinter separately.
+**Note:** Tkinter and SQLite are included with many standard Python installations. On some Linux systems, Tkinter may need to be installed separately.
 
-### Step 4: Run the Application
+### 4. Run the Application
 
 ```bash
 python src/main.py
 ```
 
-The desktop application should now launch.
+---
+
+## 🧾 How It Works
+
+1. Launch the application.
+2. Add or manage product details.
+3. Enter customer information.
+4. Select products and specify quantities.
+5. Generate the bill with automatic calculations.
+6. Apply the appropriate GST calculation.
+7. Generate a PDF invoice.
+8. View previous transactions through sales history.
 
 ---
 
-## 🔄 Application Workflow
+## 📊 Project Objectives
 
-```text
-       START
-         |
-         v
-   Open Application
-         |
-         v
-      Dashboard
-         |
-    +----+----+
-    |         |
-    v         v
- Products  Customers
-    |         |
-    +----+----+
-         |
-         v
-   Create New Bill
-         |
-         v
-   Select Products
-         |
-         v
-  Enter Quantities
-         |
-         v
- Calculate Subtotal
-         |
-         v
- Apply Discount & GST
-         |
-         v
-   Calculate Total
-         |
-         v
- Generate PDF Invoice
-         |
-         v
-  Save Billing Records
-         |
-         v
-        END
-```
-
----
-
-## 🎯 Project Objectives
-
-- Automate traditional billing operations.
-- Minimize manual calculation errors.
-- Simplify product and customer management.
-- Generate accurate GST-based invoices.
-- Maintain organized transaction records.
-- Improve the efficiency of billing operations.
+- Automate manual billing operations.
+- Reduce calculation errors.
+- Improve invoice management.
+- Maintain organized customer and product records.
+- Provide convenient access to previous transactions.
+- Generate professional invoices quickly.
 
 ---
 
 ## 🚀 Future Enhancements
 
-The following features can be considered for future versions:
-
-- 🔐 Secure login and user authentication.
-- 📈 Advanced sales analytics and visual reports.
-- 📦 Automated inventory and stock alerts.
-- 💳 Digital payment integration.
-- ☁️ Cloud-based database synchronization.
-- 📧 Email invoice delivery.
-- 🎨 Improved dashboard customization.
+- 🔐 User authentication and role-based access.
+- 📈 Advanced sales analytics and reports.
+- 📦 Inventory and stock management.
+- 💳 Online payment integration.
+- ☁️ Cloud database integration.
+- 📧 Invoice sharing through email.
+- 🎨 Enhanced dashboard and UI customization.
 
 ---
 
-## 📚 What I Learned
+## 🎯 Learning Outcomes
 
-Developing this project helped me gain practical experience in:
+Through this project, I gained practical experience in:
 
-- Python programming and modular application development.
+- Python application development.
 - Desktop GUI development using Tkinter.
-- SQLite database design and integration.
-- SQL queries and data management.
+- Database connectivity and SQL operations.
 - Automated billing and GST calculations.
 - PDF generation using ReportLab.
-- Connecting multiple modules into a complete application.
+- Modular programming and project organization.
 
 ---
 
 ## 👨‍💻 Developer
 
-**Soham Patra**
+**Developed by: Soham Patra**
 
 GitHub: [@soham-patra19](https://github.com/soham-patra19)
 
 ---
 
-## ⭐ Show Your Support
+## ⭐ Support
 
-If you find this project useful or interesting, consider giving it a ⭐ on GitHub.
+If you find this project interesting, consider giving the repository a ⭐ on GitHub.
 
-Feedback, suggestions, and contributions are always welcome!
+Your feedback and suggestions are always welcome!
 
 ---
 
-\<p align="center">   \<b>💻 Built with Python | Designed for Smarter Billing\</b>   \<br>   \<i>Turning manual billing into a simpler, faster, and more organized experience.\</i> \</p>
+<p align="center">
+  <b>Built with Python ❤️ | Making Billing Simpler, Smarter & Faster.</b>
+</p>
